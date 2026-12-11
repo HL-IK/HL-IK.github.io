@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:00.179 --> 00:00:04.552
+We present HL-IK: An Implementation of Human-Like Inverse Kinematics in Humanoid Arms.
+
+2
+00:00:04.857 --> 00:00:11.114
+Many VR interfaces and planners provide only EE targets without body sensing, leaving redundant arm postures underdetermined.
+
+3
+00:00:11.150 --> 00:00:15.508
+HL-IK uses a learned elbow prior while explicitly quantifying the end-effector tracking trade-off.
+
+4
+00:00:16.164 --> 00:00:21.590
+From retargeted human motion, we train FiSTA, a FiLM-modulated spatio-temporal attention network.
+
+5
+00:00:21.626 --> 00:00:27.433
+At inference, FiSTA predicts bilateral elbow priors for both Levenberg–Marquardt and refined null-space IK backends.
+
+6
+00:00:27.737 --> 00:00:33.545
+Using AMASS sequences, we fit a robot-aligned SMPL upper-body shape and retarget trajectories onto the humanoid model.
+
+7
+00:00:33.581 --> 00:00:38.232
+Forward kinematics then expresses bilateral elbow and EE poses relative to each shoulder frame.
+
+8
+00:00:38.537 --> 00:00:44.368
+In FiSTA, a GRU encodes 5 bilateral history frames, while self-attention couples the four last-frame pose tokens.
+
+9
+00:00:44.404 --> 00:00:51.948
+FiLM parameters from the 14D bilateral EE target modulate temporal features to regress 14D elbow poses using FK history.
+
+10
+00:00:52.252 --> 00:00:59.291
+With smoothness disabled, FiSTA feeds two backends: LM stacks weighted EE and elbow residuals at 5/1.25 or 20/5.
+
+11
+00:00:59.326 --> 00:01:04.170
+Alternatively, refined null-space IK pairs null-space projection with three EE-only refinements.
+
+12
+00:01:04.474 --> 00:01:12.410
+Across 4 seeds, FiSTA (L = 5) achieves the lowest validation MSE (1.79 × 10⁻³), while removing FiLM adds +6.1%.
+
+13
+00:01:12.446 --> 00:01:20.546
+On an RTX 4070, dual-arm HL-IK takes 7.08 ms (~141 Hz), adding 2.00 ms over Jacobian numerical IK.
+
+14
+00:01:20.851 --> 00:01:28.642
+On held-out BMLhandball (649 trajectories, 183,806 steps), we evaluate deployment-style FK histories.
+
+15
+00:01:28.677 --> 00:01:34.745
+Four per-step metrics measure arm keypoint position, arm segment angle, and EE position and geodesic orientation errors.
+
+16
+00:01:35.050 --> 00:01:46.644
+Against the swivel-angle baseline, HL-IK (5/1.25) cuts arm errors by 33.7% and 39.9% (41.0% and 52.5% on the baseline-hard top 20% subset).
+
+17
+00:01:46.680 --> 00:01:53.651
+Mean EE position error increases by 0.030 mm (0.274 to 0.304 mm), while EE orientation error drops by 19.0%.
+
+18
+00:01:53.956 --> 00:02:01.910
+In the near-singular stress test, 930/1,000 targets reach the 5 mm stop at 5/1.25 vs. 180/1,000 at 20/5.
+
+19
+00:02:01.946 --> 00:02:12.776
+Refined null-space IK reaches 0.005 mm EE pos. error (-22.3%/-32.8% arm error), and FiSTA ranks #1 among the 5 neural predictors.
+
+20
+00:02:13.081 --> 00:02:21.635
+In this illustrative BMLhandball simulation: green is the retargeted reference, blue is IK without the elbow residual, and red is HL-IK (20/5 LM).
+
+21
+00:02:21.671 --> 00:02:25.799
+Compare the red HL-IK arm plane against the blue no-elbow baseline and green reference.
+
+22
+00:02:26.104 --> 00:02:32.621
+These six unilateral and bilateral examples illustrate upper-arm and forearm configurations with HL-IK (20/5 LM).
+
+23
+00:02:32.657 --> 00:02:37.390
+Using a population-level elbow prior, HL-IK guides arm posture without online body sensing.
+
+24
+00:02:37.770 --> 00:02:43.428
+Finally, we retrain FiSTA for a wheeled manipulator commanded solely by Meta VR hand targets, without body sensing.
+
+25
+00:02:43.463 --> 00:02:52.352
+In this qualitative demo (separate targets, unmeasured operator elbows), HL-IK (20/5 LM) runs on the left arm alongside no-elbow Jacobian IK on the right.
+
+26
+00:02:53.025 --> 00:02:53.993
+Thank you for watching!

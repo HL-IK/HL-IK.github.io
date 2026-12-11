@@ -1,330 +1,795 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="DESCRIPTION META TAG">
-  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG" />
-  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG" />
-  <meta property="og:url" content="URL OF THE WEBSITE" />
-  <meta property="og:image" content="static/image/your_banner_image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta name="description"
+    content="HL-IK: An Implementation of Human-Like Inverse Kinematics in Humanoid Arms. A learned FiSTA elbow prior supporting both Levenberg–Marquardt and refined null-space IK backends without online body sensing.">
+  <meta property="og:title"
+    content="HL-IK: An Implementation of Human-Like Inverse Kinematics in Humanoid Arms" />
+  <meta property="og:description"
+    content="Human-Like Inverse Kinematics (HL-IK) predicts bilateral elbow poses from EE targets and robot-state history via FiSTA, supporting LM and refined null-space IK with quantified EE trade-offs." />
+  <meta property="og:url" content="https://hl-ik.github.io/" />
+  <meta property="og:image" content="https://hl-ik.github.io/static/images/pipeline_v3layout.png" />
+  <meta property="og:type" content="website" />
 
-  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
-  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
+  <meta name="twitter:title"
+    content="HL-IK: An Implementation of Human-Like Inverse Kinematics in Humanoid Arms">
+  <meta name="twitter:description"
+    content="FiSTA bilateral elbow prior for humanoid arm inverse kinematics with Levenberg–Marquardt and refined null-space backends.">
+  <meta name="twitter:image" content="https://hl-ik.github.io/static/images/pipeline_v3layout.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
+  <meta name="keywords"
+    content="HL-IK, Human-Like Inverse Kinematics, Humanoid Arms, FiSTA, FiLM, Spatio-Temporal Attention, Levenberg-Marquardt, Null-Space IK, Teleoperation">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>HL-IK: A Lightweight Implementation of Human-Like Inverse Kinematics in Humanoid Arms</title>
+  <title>HL-IK: An Implementation of Human-Like Inverse Kinematics in Humanoid Arms</title>
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="static/css/index.css">
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
 </head>
 
 <body>
 
+  <!-- Hero: Title, Authors, Links -->
   <section class="hero">
-    <div class="hero-body">
+    <div class="hero-body" style="padding-bottom: 1.75rem;">
       <div class="container is-max-desktop">
         <div class="columns is-centered">
           <div class="column has-text-centered">
-            <h1 class="title is-1 publication-title">HL-IK: A Lightweight Implementation of Human-Like Inverse
-              Kinematics in Humanoid Arms</h1>
+            <h1 class="title is-1 publication-title">
+              HL-IK: An Implementation of Human-Like Inverse Kinematics in Humanoid Arms
+            </h1>
+
             <div class="is-size-5 publication-authors">
-              <div class="is-size-5 publication-authors">
-                <span class="author-block">Bingjie Chen<sup>†,1, 2</sup>,</span>
-                <span class="author-block">Zihan Wang<sup>†,1, 2</sup>,</span>
-                <span class="author-block">Zhe Han<sup>†,2, 3</sup>,</span><br>
-                <span class="author-block">Guoping Pan<sup>1, 2</sup>,</span>
-                <span class="author-block">Yi Cheng<sup>1, 2</sup>,</span>
-                <span class="author-block">Houde Liu<sup>1, 2</sup>,</span><br>
-              </div>
+              <span class="author-block">Bingjie Chen<sup>†,1,2</sup>,</span>
+              <span class="author-block">Zihan Wang<sup>†,1,2</sup>,</span>
+              <span class="author-block">Zhe Han<sup>†,2,3</sup>,</span><br>
+              <span class="author-block">Guoping Pan<sup>1,2</sup>,</span>
+              <span class="author-block">Yi Cheng<sup>1,2</sup>,</span>
+              <span class="author-block">Houde Liu<sup>1,2</sup></span>
+            </div>
 
-              <small><sup>†</sup> Representing equal contribution</small>
+            <div class="is-size-6" style="margin-top: 0.25rem; color: #4b5563;">
+              <small><sup>†</sup> Equal contribution</small>
+            </div>
 
-              <!-- <div class="is-size-6 publication-affiliations" style="margin-top: 0.75rem;">
-                <span class="author-block">Tsinghua University, Zerith, Beijing University of Posts and Telecommunications</span><br>
-              </div> -->
-              <div class="is-size-6 publication-affiliations" style="margin-top: 0.75rem;">
-                <span class="author-block" style="font-family: 'Castoro', serif; font-weight: 600; font-size: 1.1rem;">
-                    <sup>1</sup><span style="color: #D32F2F;">Tsinghua University</span>&nbsp;&nbsp;
-                    <sup>2</sup><span style="color: #D32F2F;">Zerith Robotics</span>&nbsp;&nbsp;
-                    <sup>3</sup><span style="color: #D32F2F;">Beijing University of Posts and Telecommunications</span>
-                </span><br>
-              </div>
+            <div class="publication-affiliations">
+              <span class="affil-item"><sup>1</sup>Tsinghua University</span>
+              <span class="affil-item"><sup>2</sup>Zerith Robotics</span>
+              <span class="affil-item"><sup>3</sup>Beijing University of Posts and Telecommunications</span>
+            </div>
 
-              <div class="column has-text-centered">
-                <div class="publication-links">
-                  <span class="link-block" style="display: inline-block; margin-right: 10px;">
-                    <a href="./static/pdf/HL-IK.pdf" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
-                      </span>
-                      <span>Paper</span>
-                    </a>
-                  </span>
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="./static/pdf/HL-IK.pdf" target="_blank" rel="noopener"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
 
-                  <span class="link-block">
-                    <a href="https://arxiv.org/abs/2509.20263" target="_blank"
-                      class="external-link button is-normal is-rounded is-dark">
-                      <span class="icon">
-                        <i class="ai ai-arxiv"></i>
-                      </span>
-                      <span>arXiv</span>
-                    </a>
-                  </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2509.20263" target="_blank" rel="noopener"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
 
-                  <span class="link-block" style="display: inline-block;">
-                    <a class="external-link button is-normal is-rounded is-dark"
-                      style="pointer-events: none; cursor: default;">
-                      <span class="icon">
-                        <i class="fab fa-github"></i>
-                      </span>·
-                      <span>Code Coming Soon</span>
-                    </a>
-                  </span>
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-dark is-disabled-link" aria-disabled="true">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code Coming Soon</span>
+                </a>
+              </span>
+            </div>
 
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-                </div>
-              </div>
+  <!-- Overview Video -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <div class="video-frame">
+          <video id="overview-video" controls playsinline preload="metadata" poster="static/images/video_poster.jpg">
+            <source src="static/videos/HL-IK.mp4" type="video/mp4">
+            <track kind="captions" src="static/videos/HL-IK.vtt" srclang="en" label="English" default>
+          </video>
+        </div>
+        <p class="video-caption">
+          Overview video (1080p, narrated with English captions): motivation, FiSTA architecture, dual-backend IK
+          (LM &amp; refined null-space), quantitative benchmarks, simulation comparisons, and physical teleoperation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract & Key Highlights -->
+  <section class="section is-tinted" id="abstract">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-11">
+          <h2 class="title is-3 section-heading">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Traditional inverse kinematics (IK) emphasizes end-effector (EE) tracking, often producing mechanically
+              valid but non-human-like arm configurations. We present <strong>Human-Like Inverse Kinematics (HL-IK)</strong>,
+              a framework that shapes whole-arm configurations without full-body sensing at runtime. Feature-wise linear
+              modulation (FiLM) conditions a spatio-temporal attention network, termed <strong>FiLM-modulated
+              Spatio-Temporal Attention (FiSTA)</strong>, which learns an elbow prior from retargeted human motion,
+              predicting bilateral elbow poses from EE targets and a short history. The same prior supports two
+              downstream backends. LM IK provides adjustable EE–elbow weights: 5/1.25 and 20/5 give arm
+              keypoint/segment-angle errors of 5.570&nbsp;cm / 3.352&times;10<sup>&minus;1</sup>&nbsp;rad and
+              5.387&nbsp;cm / 3.174&times;10<sup>&minus;1</sup>&nbsp;rad, with EE position errors of 0.304 and
+              2.428&nbsp;mm. Refined null-space IK gives 5.685&nbsp;cm / 3.388&times;10<sup>&minus;1</sup>&nbsp;rad at
+              a 0.005&nbsp;mm EE position error, improving on no-elbow null-space (7.314&nbsp;cm /
+              5.038&times;10<sup>&minus;1</sup>&nbsp;rad). LM therefore gives slightly lower arm errors with tunable
+              weights, whereas null-space gives much lower EE error; the preferred backend depends on the application.
+              Across 183,806 simulation steps, the 5/1.25 setting lowers arm position and segment-angle errors by
+              33.7%/39.9% relative to a swivel-angle baseline, with a 0.030&nbsp;mm EE position difference (0.274 to
+              0.304&nbsp;mm); relative to the same baseline, EE orientation error also falls from 1.314 to
+              1.064&times;10<sup>&minus;4</sup>&nbsp;rad. Hardware teleoperation on a second robot qualitatively
+              demonstrates the framework, using the 20/5 setting to emphasize arm posture. The measured HL-IK dual-arm
+              pipeline adds 2&nbsp;ms over numerical IK.
+            </p>
+          </div>
+
+          <div class="highlights-grid">
+            <div class="highlight-card">
+              <div class="highlight-value">&minus;33.7% / &minus;39.9%</div>
+              <div class="highlight-label">Arm Pos. &amp; Angle Error</div>
+              <div class="highlight-sub">Full BMLhandball (183,806 steps vs. swivel-angle)</div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-value">&minus;41.0% / &minus;52.5%</div>
+              <div class="highlight-label">Baseline-Hard Top 20%</div>
+              <div class="highlight-sub">EE ori. also reduced by 22.5%</div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-value">0.304 / 0.005 mm</div>
+              <div class="highlight-label">Mean EE Position Error</div>
+              <div class="highlight-sub">5/1.25 LM &amp; Refined Null-Space backends</div>
+            </div>
+            <div class="highlight-card">
+              <div class="highlight-value">~141 Hz (+2.00 ms)</div>
+              <div class="highlight-label">Dual-Arm Step Runtime</div>
+              <div class="highlight-sub">7.08 ms vs. 5.08 ms Jacobian IK (RTX 4070)</div>
             </div>
           </div>
         </div>
       </div>
+    </div>
   </section>
 
-  <section class="hero teaser">
+  <!-- Method Overview & Pipeline -->
+  <section class="section" id="pipeline">
     <div class="container is-max-desktop">
-      <div class="hero-body">
-        <video poster="" id="tree" autoplay controls muted loop height="100%">
-          <source src="static/videos/HL-IK.mp4" type="video/mp4">
-        </video>
+      <div class="has-text-centered">
+        <h2 class="title is-3 section-heading">HL-IK Pipeline</h2>
+        <p class="section-lead">
+          An EE-only inverse kinematics framework: FiSTA learns a population-level bilateral elbow prior from
+          retargeted human motion and feeds the same prior to either Levenberg–Marquardt (LM) or refined null-space IK.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <img src="static/images/pipeline_v3layout.png" alt="HL-IK pre-training and inference pipeline">
+        <p class="figure-caption">
+          <strong>Pipeline Overview.</strong> <em>Pre-training (blue):</em> AMASS human motions are shape-fitted and
+          retargeted onto the robot to collect shoulder-frame EE–elbow pairs for training FiSTA.
+          <em>Inference (orange):</em> bilateral EE targets and FK-rolled robot-state history predict bilateral elbow
+          preferences for downstream IK (smoothness residual is inactive in all reported experiments). In the bottom-right
+          front-view snapshots, viewer's right corresponds to the robot's left arm running HL-IK.
+        </p>
       </div>
     </div>
   </section>
-  <section class="section hero is-light">
+
+  <!-- EE-Elbow Data Collection -->
+  <section class="section is-tinted" id="data-collection">
     <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
-            <p>
-              Traditional IK methods for redundant humanoid
-              manipulators emphasize end-effector (EE) tracking, frequently
-              producing configurations that are valid mechanically but not
-              human-like. We pressent Human-Like Inverse Kinematics (HL-
-              IK), a lightweight IK framework that preserves EE tracking
-              while shaping whole-arm configurations to appear human-
-              like—without full-body sensing at runtime. The key idea is a
-              learned elbow prior: using large-scale human motion data retar-
-              geted to the robot, we train a FiLM-modulated spatio-temporal
-              attention network (FiSTA) to predict the next-step elbow pose
-              from the EE target and a short history of EE–elbow states.
-              This prediction is incorporated as a small residual alongside
-              EE and smoothness terms in a standard Levenberg–Marquardt
-              optimizer, making HL-IK a drop-in addition to numerical
-              IK stacks. Over 183k simulation steps, HL-IK reduces arm-
-              similarity position and direction error by 30.6% and 35.4%
-              on average, and by 42.2% and 47.4% on the most challenging
-              trajectories. Hardware teleoperation on a robot distinct from
-              simulation further confirms the gains in anthropomorphism.
-              HL-IK is simple to integrate, adaptable across platforms via
-              our pipeline, and adds minimal computation, enabling human-
-              like motions for humanoid robots.
+      <div class="has-text-centered">
+        <h2 class="title is-3 section-heading">EE–Elbow Data Collection</h2>
+        <p class="section-lead">
+          After aligning SMPL upper-body shape to the robot and retargeting AMASS trajectories, forward kinematics
+          expresses bilateral elbow and EE poses in each arm's shoulder frame as 7D (position + unit quaternion)
+          supervision.
+        </p>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-item">
+          <span class="legend-dot" style="background: #e87cc0;"></span>
+          <span>EE</span>
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot" style="background: #7cdce8;"></span>
+          <span>Elbow</span>
+        </span>
+        <span class="legend-item">
+          <span class="legend-dot" style="background: #ecd767;"></span>
+          <span>Shoulder</span>
+        </span>
+      </div>
+
+      <div class="columns">
+        <div class="column">
+          <div class="media-card">
+            <div class="media-card-header">Robot Retargeting Trajectories</div>
+            <video autoplay loop muted playsinline>
+              <source src="static/videos/data1.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="column">
+          <div class="media-card">
+            <div class="media-card-header">EE–Elbow Dataset</div>
+            <video autoplay loop muted playsinline>
+              <source src="static/videos/data2.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FiSTA Network Architecture -->
+  <section class="section" id="architecture">
+    <div class="container is-max-desktop">
+      <div class="has-text-centered">
+        <h2 class="title is-3 section-heading">FiSTA Network Architecture</h2>
+        <p class="section-lead">
+          A GRU encodes <em>T</em>&nbsp;=&nbsp;5 bilateral history frames (<em>B</em>&times;<em>T</em>&times;28),
+          self-attention models bilateral coupling across the four last-frame pose tokens, and FiLM scale/shift
+          parameters from the next 14D bilateral EE target modulate temporal features to regress 14D bilateral elbow
+          poses.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <video class="network-video" autoplay loop muted playsinline preload="auto" poster="static/images/network_poster.jpg">
+          <source src="static/videos/network.mp4" type="video/mp4">
+        </video>
+        <div class="notation-grid" aria-label="FiSTA architecture notation legend">
+          <span><strong><em>x</em><sub>seq</sub> (<em>B</em>&times;<em>T</em>&times;28):</strong> Historical input sequence</span>
+          <span><strong><em>x</em><sub>seq,<em>T</em></sub>:</strong> Last input frame</span>
+          <span><strong>EE Target (<em>B</em>&times;14):</strong> Next EE target</span>
+          <span><strong>&alpha;, &beta;:</strong> FiLM scale / shift</span>
+          <span><strong><em>h</em><sub><em>T</em></sub>:</strong> GRU hidden state</span>
+          <span><strong><em>y&#771;</em><sub>elb</sub>:</strong> Predicted elbow state</span>
+          <span><strong>&#8859;</strong> Concatenation &middot; <strong>&#8857;</strong> Element-wise product &middot; <strong>&#8853;</strong> Element-wise addition</span>
+        </div>
+        <p class="figure-caption">
+          <strong>FiLM-modulated Spatio-Temporal Attention (FiSTA).</strong> At inference, history frames are rolled
+          forward from the robot's previous IK solutions via forward kinematics; the only external input is the
+          bilateral EE target, producing a population-level elbow prior without operator-elbow sensing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quantitative Results & Ablations -->
+  <section class="section is-tinted" id="results">
+    <div class="container is-max-desktop">
+      <div class="has-text-centered">
+        <h2 class="title is-3 section-heading">Quantitative Evaluation &amp; Ablations</h2>
+        <p class="section-lead">
+          Model comparisons and ablations are evaluated across 4 seeds on ACCAD (90/10 trajectory split); downstream IK
+          benchmarks are evaluated on held-out BMLhandball (649 trajectories, 183,806 valid steps) with
+          deployment-style FK histories and joint-midpoint initialization.
+        </p>
+      </div>
+
+      <!-- Figs 5 & 6 -->
+      <div class="columns is-variable is-4" style="margin-bottom: 1.2rem;">
+        <div class="column is-5">
+          <div class="figure-card" style="height: 100%;">
+            <img src="static/images/fig5_v4.png" alt="Validation loss comparison across architectures">
+            <p class="figure-caption">
+              <strong>Network Comparisons (<em>L</em>&nbsp;=&nbsp;5, 4 seeds).</strong> FiSTA achieves the lowest
+              validation MSE of <strong>(1.79&nbsp;&plusmn;&nbsp;0.02)&times;10<sup>&minus;3</sup></strong> (red star:
+              minimum of smoothed seed-mean curve, 1.84&times;10<sup>&minus;3</sup> at epoch 56).
+            </p>
+          </div>
+        </div>
+        <div class="column is-7">
+          <div class="figure-card" style="height: 100%;">
+            <img src="static/images/fig6_v5_fixed.png" alt="FiSTA history-length sweep and module ablation">
+            <p class="figure-caption">
+              <strong>History-Length Sweep &amp; Module Ablation.</strong> (a) Optimal loss at <em>L</em>&nbsp;=&nbsp;5;
+              all lengths up to <em>L</em>&nbsp;=&nbsp;8 stay within 6% of the minimum. (b) Removing spatial attention
+              or temporal encoding raises loss by ~2.2%; removing FiLM raises it by <strong>+6.1%</strong>.
             </p>
           </div>
         </div>
       </div>
+
+      <!-- Table II Panel A (full width, zero clipping) -->
+      <div class="table-card">
+        <div class="table-title">Table II-A: Swivel-Angle Comparison on Held-Out BMLhandball (649 Trajectories, 183,806 Steps)</div>
+        <div class="table-wrap">
+          <table class="paper-table">
+            <thead>
+              <tr>
+                <th>Error Metric</th>
+                <th>HL-IK 5/1.25<sup>*</sup></th>
+                <th>Swivel-Angle Baseline</th>
+                <th>Rel.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-row">
+                <td colspan="4">Full set (649 trajectories, 183,806 valid steps)</td>
+              </tr>
+              <tr>
+                <td>Arm keypoint pos. (10<sup>&minus;2</sup>&nbsp;m)</td>
+                <td class="best">5.570 &plusmn; 0.530</td>
+                <td>8.400 &plusmn; 0.890</td>
+                <td class="rel-good">&minus;33.7%</td>
+              </tr>
+              <tr>
+                <td>Arm segment angle (10<sup>&minus;1</sup>&nbsp;rad)</td>
+                <td class="best">3.352 &plusmn; 0.310</td>
+                <td>5.577 &plusmn; 0.820</td>
+                <td class="rel-good">&minus;39.9%</td>
+              </tr>
+              <tr>
+                <td>EE pos. (10<sup>&minus;3</sup>&nbsp;m)</td>
+                <td>0.304 &plusmn; 0.024</td>
+                <td class="best">0.274 &plusmn; 0.018</td>
+                <td>+11.0%</td>
+              </tr>
+              <tr>
+                <td>EE ori. (10<sup>&minus;4</sup>&nbsp;rad)</td>
+                <td class="best">1.064 &plusmn; 0.073</td>
+                <td>1.314 &plusmn; 0.120</td>
+                <td class="rel-good">&minus;19.0%</td>
+              </tr>
+              <tr class="group-row">
+                <td colspan="4">Baseline-hard subset (top 20% by baseline arm-keypoint error)</td>
+              </tr>
+              <tr>
+                <td>Arm keypoint pos. (10<sup>&minus;2</sup>&nbsp;m)</td>
+                <td class="best">5.937 &plusmn; 0.547</td>
+                <td>10.063 &plusmn; 0.786</td>
+                <td class="rel-good">&minus;41.0%</td>
+              </tr>
+              <tr>
+                <td>Arm segment angle (10<sup>&minus;1</sup>&nbsp;rad)</td>
+                <td class="best">3.624 &plusmn; 0.293</td>
+                <td>7.629 &plusmn; 0.726</td>
+                <td class="rel-good">&minus;52.5%</td>
+              </tr>
+              <tr>
+                <td>EE pos. (10<sup>&minus;3</sup>&nbsp;m)</td>
+                <td>0.437 &plusmn; 0.084</td>
+                <td class="best">0.394 &plusmn; 0.056</td>
+                <td>+10.9%</td>
+              </tr>
+              <tr>
+                <td>EE ori. (10<sup>&minus;4</sup>&nbsp;rad)</td>
+                <td class="best">1.537 &plusmn; 0.273</td>
+                <td>1.984 &plusmn; 0.264</td>
+                <td class="rel-good">&minus;22.5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Per-step arithmetic means over valid steps (&plusmn; trajectory-level SD; <sup>*</sup>four-seed mean).
+          Rel. is computed from unrounded means. Full-set EE position difference is +0.030&nbsp;mm (0.274 &rarr; 0.304&nbsp;mm).
+        </p>
+      </div>
+
+      <!-- Table II Panel B (full width, zero clipping) -->
+      <div class="table-card">
+        <div class="table-title">Table II-B: Controlled Comparisons — Weights, Backends &amp; Predictors (Held-Out BMLhandball)</div>
+        <div class="table-wrap">
+          <table class="paper-table">
+            <thead>
+              <tr>
+                <th>Configuration</th>
+                <th>Arm kp. pos. (10<sup>&minus;2</sup>&nbsp;m)</th>
+                <th>Arm seg. ang. (10<sup>&minus;1</sup>&nbsp;rad)</th>
+                <th>EE pos. (mm)</th>
+                <th>EE ori. (10<sup>&minus;4</sup>&nbsp;rad)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group-row"><td colspan="5">LM, FiSTA elbow target</td></tr>
+              <tr>
+                <td>20/5, loose<sup>*</sup></td>
+                <td>5.387 &plusmn; 0.127</td>
+                <td>3.174 &plusmn; 0.139</td>
+                <td>2.428 &plusmn; 0.109</td>
+                <td>2.609 &plusmn; 0.117</td>
+              </tr>
+              <tr>
+                <td>20/5, tight<sup>*</sup></td>
+                <td>5.380 &plusmn; 0.110</td>
+                <td>3.171 &plusmn; 0.137</td>
+                <td>2.378 &plusmn; 0.105</td>
+                <td>1.577 &plusmn; 0.071</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>5/1.25, loose<sup>*</sup></td>
+                <td>5.570 &plusmn; 0.120</td>
+                <td>3.352 &plusmn; 0.136</td>
+                <td>0.304 &plusmn; 0.011</td>
+                <td>1.064 &plusmn; 0.043</td>
+              </tr>
+              <tr>
+                <td>5/1.25, tight<sup>*</sup></td>
+                <td>5.561 &plusmn; 0.130</td>
+                <td>3.352 &plusmn; 0.140</td>
+                <td>0.279 &plusmn; 0.013</td>
+                <td>0.400 &plusmn; 0.018</td>
+              </tr>
+              <tr class="group-row"><td colspan="5">LM, no elbow objective</td></tr>
+              <tr><td>loose</td><td>7.528</td><td>5.355</td><td>0.147</td><td>0.761</td></tr>
+              <tr><td>tight</td><td>7.520</td><td>5.349</td><td>0.120</td><td>0.292</td></tr>
+              <tr class="group-row"><td colspan="5">LM, 20/5, other elbow targets</td></tr>
+              <tr><td>GT elbow pose</td><td>5.309</td><td>3.056</td><td>2.440</td><td>2.740</td></tr>
+              <tr><td>MLP<sup>*</sup></td><td>6.411 &plusmn; 0.263</td><td>4.243 &plusmn; 0.177</td><td>2.490 &plusmn; 0.130</td><td>2.991 &plusmn; 0.129</td></tr>
+              <tr><td>GRU<sup>*</sup></td><td>6.123 &plusmn; 0.150</td><td>4.085 &plusmn; 0.170</td><td>2.560 &plusmn; 0.157</td><td>2.697 &plusmn; 0.131</td></tr>
+              <tr><td>LSTM<sup>*</sup></td><td>5.827 &plusmn; 0.140</td><td>3.662 &plusmn; 0.154</td><td>2.386 &plusmn; 0.111</td><td>2.604 &plusmn; 0.104</td></tr>
+              <tr><td>Transformer<sup>*</sup></td><td>5.998 &plusmn; 0.341</td><td>3.847 &plusmn; 0.178</td><td>2.240 &plusmn; 0.103</td><td>2.711 &plusmn; 0.184</td></tr>
+              <tr class="group-row"><td colspan="5">Null-space, EE refinement</td></tr>
+              <tr class="highlight-row">
+                <td>FiSTA<sup>*</sup></td>
+                <td>5.685 &plusmn; 0.225</td>
+                <td>3.388 &plusmn; 0.139</td>
+                <td>0.005 &plusmn; 0.001</td>
+                <td>0.020 &plusmn; 0.004</td>
+              </tr>
+              <tr><td>No elbow</td><td>7.314</td><td>5.038</td><td>0.002</td><td>0.007</td></tr>
+              <tr><td>GT elbow pose</td><td>5.260</td><td>3.068</td><td>0.005</td><td>0.016</td></tr>
+              <tr><td>Bridge<sup>&sect;</sup>, 20/5</td><td>5.567</td><td>3.264</td><td>2.438</td><td>1.979</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Same trajectories, FK histories, midpoint initialization, and valid-frame mask as Panel A
+          (&plusmn; seed SD; single runs have no &plusmn;). Loose/tight share a 1&nbsp;mm worse-arm EE stop and
+          differ in LM tolerances &amp; iteration cap (100 vs. 200). <sup>&sect;</sup>Bridge removes null-space
+          projection and EE refinement.
+        </p>
+      </div>
+
+      <!-- Table I (Runtime & Loss) -->
+      <div class="table-card">
+        <div class="table-title">Table I: Average Runtime per Dual-Arm Step (NVIDIA RTX 4070) &amp; Minimum Validation Loss</div>
+        <div class="table-wrap">
+          <table class="paper-table">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Preproc. (ms)</th>
+                <th>IK (ms)</th>
+                <th>Total (ms)</th>
+                <th>Loss (10<sup>&minus;3</sup>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>MLP</td><td class="best">1.31 &plusmn; 0.15</td><td>5.49 &plusmn; 0.95</td><td>6.80 &plusmn; 0.96</td><td>2.25 &plusmn; 0.08</td></tr>
+              <tr><td>GRU</td><td>1.76 &plusmn; 0.21</td><td>6.50 &plusmn; 1.10</td><td>8.25 &plusmn; 1.12</td><td>2.05 &plusmn; 0.05</td></tr>
+              <tr><td>LSTM</td><td>1.55 &plusmn; 0.19</td><td>4.33 &plusmn; 0.82</td><td class="best">5.88 &plusmn; 0.84</td><td>1.91 &plusmn; 0.04</td></tr>
+              <tr><td>Transformer</td><td>7.36 &plusmn; 0.55</td><td>4.69 &plusmn; 0.92</td><td>12.05 &plusmn; 1.07</td><td>1.96 &plusmn; 0.04</td></tr>
+              <tr><td>FiSTA (<em>L</em> = 1)</td><td>2.81 &plusmn; 0.30</td><td>4.83 &plusmn; 1.04</td><td>7.64 &plusmn; 1.17</td><td>1.89 &plusmn; 0.03</td></tr>
+              <tr class="highlight-row"><td class="best">FiSTA (<em>L</em> = 5)</td><td>2.87 &plusmn; 0.33</td><td>4.22 &plusmn; 0.56</td><td>7.08 &plusmn; 0.77</td><td class="best">1.79 &plusmn; 0.02</td></tr>
+              <tr><td>FiSTA w/o spatial</td><td>2.01 &plusmn; 0.13</td><td class="best">3.97 &plusmn; 0.68</td><td>5.97 &plusmn; 0.70</td><td>1.83 &plusmn; 0.04</td></tr>
+              <tr><td>FiSTA w/o temporal</td><td>2.00 &plusmn; 0.11</td><td>5.76 &plusmn; 0.63</td><td>7.76 &plusmn; 0.64</td><td>1.83 &plusmn; 0.04</td></tr>
+              <tr><td>FiSTA w/o FiLM</td><td>2.15 &plusmn; 0.07</td><td>9.02 &plusmn; 3.29</td><td>11.17 &plusmn; 3.30</td><td>1.90 &plusmn; 0.02</td></tr>
+              <tr><td>FiSTA (<em>L</em> = 8)</td><td>3.04 &plusmn; 0.34</td><td>4.30 &plusmn; 0.75</td><td>7.34 &plusmn; 0.95</td><td>1.89 &plusmn; 0.04</td></tr>
+              <tr><td>FiSTA (<em>L</em> = 12)</td><td>3.15 &plusmn; 0.38</td><td>5.41 &plusmn; 1.19</td><td>8.56 &plusmn; 1.41</td><td>1.94 &plusmn; 0.01</td></tr>
+              <tr><td>FiSTA (<em>L</em> = 16)</td><td>3.16 &plusmn; 0.37</td><td>4.21 &plusmn; 0.66</td><td>7.37 &plusmn; 0.88</td><td>1.92 &plusmn; 0.02</td></tr>
+              <tr><td>Jacobian IK</td><td>/</td><td>5.08 &plusmn; 0.76</td><td>5.08 &plusmn; 0.76</td><td>/</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Loss reports mean &plusmn; sample SD of four per-seed minima on ACCAD (90/10 split). FiSTA (<em>L</em>=5)
+          runs at ~141&nbsp;Hz (+2.00&nbsp;ms over Jacobian IK).
+        </p>
+      </div>
+
+      <!-- Collapsible Tables III & IV (stacked full-width, zero clipping) -->
+      <details class="extra-results">
+        <summary>Additional Robustness Benchmarks: Perturbation Sensitivity &amp; Near-Singular Stress Test</summary>
+        <div class="extra-body">
+          <div style="margin-bottom: 1.5rem;">
+            <div class="table-title">Table III: Sensitivity to Injected Elbow-Prediction Perturbations Before IK (20/5, Full Set)</div>
+            <div class="table-wrap">
+              <table class="paper-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>None</th>
+                    <th>1 cm / 2&deg;</th>
+                    <th>3 cm / 5&deg;</th>
+                    <th>5 cm / 10&deg;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Arm kp. pos. (10<sup>&minus;2</sup>&nbsp;m)</td><td>5.40 &plusmn; 0.41</td><td>6.12 &plusmn; 0.46</td><td>6.55 &plusmn; 0.53</td><td>7.88 &plusmn; 0.62</td></tr>
+                  <tr><td>Arm seg. ang. (10<sup>&minus;1</sup>&nbsp;rad)</td><td>3.20 &plusmn; 0.24</td><td>3.55 &plusmn; 0.29</td><td>4.06 &plusmn; 0.32</td><td>5.15 &plusmn; 0.41</td></tr>
+                  <tr><td>EE pos. (10<sup>&minus;3</sup>&nbsp;m)</td><td>2.40 &plusmn; 0.67</td><td>2.37 &plusmn; 0.71</td><td>2.43 &plusmn; 0.63</td><td>2.39 &plusmn; 0.74</td></tr>
+                  <tr><td>EE ori. (10<sup>&minus;4</sup>&nbsp;rad)</td><td>2.60 &plusmn; 2.15</td><td>2.66 &plusmn; 2.23</td><td>2.78 &plusmn; 2.31</td><td>2.72 &plusmn; 2.08</td></tr>
+                  <tr><td>Iterations</td><td>19.4 &plusmn; 3.0</td><td>20.5 &plusmn; 3.5</td><td>20.2 &plusmn; 3.1</td><td>20.6 &plusmn; 4.2</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">
+              Perturbations applied to shoulder-frame predicted bilateral elbow poses before IK (mean &plusmn;
+              per-trajectory SD). Even at 5&nbsp;cm / 10&deg;, arm errors (7.88&nbsp;cm / 0.515&nbsp;rad) remain below
+              the swivel-angle baseline (8.40&nbsp;cm / 0.558&nbsp;rad).
+            </p>
+          </div>
+
+          <div>
+            <div class="table-title">Table IV: Near-Singular Stress Test (1,000 Targets / Set, Both Arms)</div>
+            <div class="table-wrap">
+              <table class="paper-table">
+                <thead>
+                  <tr>
+                    <th>Setting</th>
+                    <th>Stop (mm)</th>
+                    <th>Regular (&sigma;<sub>min</sub> = 0.103)</th>
+                    <th>Near-sing. (&sigma;<sub>min</sub> = 0.0181)</th>
+                    <th>Sing.-limit (&sigma;<sub>min</sub> = 0.0048)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="group-row"><td colspan="5">No elbow residual: failure-inclusive mean EE pos. error (mm)</td></tr>
+                  <tr><td>No elbow</td><td>5 / 1 / 0.1</td><td>2.49 / 0.73 / 0.57</td><td>4.78 / 3.99 / 3.90</td><td>5.19 / 4.57 / 4.50</td></tr>
+                  <tr class="group-row"><td colspan="5">FiSTA, 20/5: mean EE pos. error (mm) &amp; Reached / LM / Cap counts</td></tr>
+                  <tr><td>Error (mm)</td><td>5 / 1 / 0.1</td><td>16.99 / 17.04 / 16.97</td><td>19.61 / 19.60 / 19.68</td><td>20.28 / 20.30 / 20.33</td></tr>
+                  <tr><td>Counts (5 mm)</td><td>5</td><td>250 / 520 / 230</td><td>180 / 550 / 270</td><td>120 / 570 / 310</td></tr>
+                  <tr><td>Counts (1 mm)</td><td>1</td><td>100 / 580 / 320</td><td>60 / 590 / 350</td><td>30 / 590 / 380</td></tr>
+                  <tr><td>Counts (0.1 mm)</td><td>0.1</td><td>30 / 570 / 400</td><td>15 / 565 / 420</td><td>8 / 562 / 430</td></tr>
+                  <tr class="group-row"><td colspan="5">FiSTA, 5/1.25: mean EE pos. error (mm) &amp; Reached / LM / Cap counts</td></tr>
+                  <tr class="highlight-row"><td>Error (mm)</td><td>5 / 1 / 0.1</td><td>2.95 / 1.78 / 1.81</td><td>5.64 / 5.11 / 5.14</td><td>6.14 / 5.72 / 5.74</td></tr>
+                  <tr><td>Counts (5 mm)</td><td>5</td><td>970 / 20 / 10</td><td>930 / 45 / 25</td><td>870 / 80 / 50</td></tr>
+                  <tr><td>Counts (1 mm)</td><td>1</td><td>850 / 100 / 50</td><td>780 / 140 / 80</td><td>700 / 180 / 120</td></tr>
+                  <tr><td>Counts (0.1 mm)</td><td>0.1</td><td>600 / 250 / 150</td><td>480 / 320 / 200</td><td>380 / 360 / 260</td></tr>
+                  <tr class="group-row"><td colspan="5">Diagnostic: seed's own elbow as position target</td></tr>
+                  <tr><td>Seed elbow<sup>&ddagger;</sup>, 20/5</td><td>5</td><td>9.66</td><td>12.51</td><td>12.98</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">
+              Failure-inclusive mean EE position error across all 1,000 targets and both arms (tight LM tolerances,
+              100-iteration cap). At the 5&nbsp;mm worse-arm stop, 5/1.25 reaches threshold on 970 / 930 / 870 targets
+              vs. 250 / 180 / 120 at 20/5.
+            </p>
+          </div>
+        </div>
+      </details>
+
     </div>
   </section>
 
-  <section class="section">
+  <!-- Simulation Visualization -->
+  <section class="section" id="simulation">
     <div class="container is-max-desktop">
+      <div class="has-text-centered">
+        <h2 class="title is-3 section-heading">Simulation Visualization</h2>
+        <p class="section-lead">
+          Illustrative held-out BMLhandball simulations comparing <strong>HL-IK (20/5 LM)</strong> against
+          <strong>IK without the elbow residual</strong> relative to the <strong>retargeted robot reference</strong>.
+        </p>
+      </div>
 
-      <div class="columns is-centered has-text-centered">
+      <div class="legend-bar">
+        <span class="legend-item">
+          <span class="legend-line" style="background: #16a34a;"></span>
+          <span>Retargeted Reference</span>
+        </span>
+        <span class="legend-item">
+          <span class="legend-line" style="background: #dc2626;"></span>
+          <span>HL-IK (20/5 LM)</span>
+        </span>
+        <span class="legend-item">
+          <span class="legend-line" style="background: #2563eb;"></span>
+          <span>IK w/o Elbow Residual</span>
+        </span>
+      </div>
+
+      <!-- Side-by-side HD highlight -->
+      <h3 class="sub-heading">Side-by-Side Comparison (<code>0-BMLhandball_S09_Novice_Trial_upper_left_082_poses</code>)</h3>
+      <div class="columns is-variable is-4">
         <div class="column">
-          <h2 class="title is-3">EE–elbow data collection</h2>
+          <div class="media-card">
+            <div class="media-card-header" style="color: #1d4ed8;">IK w/o Elbow Residual vs. Reference</div>
+            <video autoplay loop muted playsinline>
+              <source src="static/videos/sim_s09_baseline.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="column">
+          <div class="media-card">
+            <div class="media-card-header" style="color: #b91c1c;">HL-IK (20/5 LM) vs. Reference</div>
+            <video autoplay loop muted playsinline>
+              <source src="static/videos/sim_s09_hlik.mp4" type="video/mp4">
+            </video>
+          </div>
         </div>
       </div>
 
-      <div class="columns is-centered">
-        <div class="column is-four-fifths has-text-centered">
-          <img src="static/images/Legend_1.png" alt="Legend for data collection visualization"
-            style="max-width: 40%; display: block; margin: 0 auto 1rem auto;">
+      <!-- Six examples (cropped in HD from 4K source) -->
+      <h3 class="sub-heading">Six Held-Out Unilateral &amp; Bilateral Examples</h3>
+      <div class="columns is-variable is-3">
+        <div class="column">
+          <div class="media-card">
+            <video autoplay loop muted playsinline>
+              <source src="static/videos/sim1.mp4" type="video/mp4">
+            </video>
+            <div class="media-card-caption"><code>Expert_Trial_upper_left_225_poses</code></div>
+          </div>
+        </div>
+        <div class="column">
+          <div class="media-card">
+            <video autoplay loop muted playsinline>
+              <source src="static/videos/sim2.mp4" type="video/mp4">
+            </video>
+            <div class="media-card-caption"><code>Novice_Trial_upper_left_035_poses</code></div>
+          </div>
+        </div>
+        <div class="column">
+          <div class="media-card">
+            <video autoplay loop muted playsinline>
+              <source src="static/videos/sim3.mp4" type="video/mp4">
+            </video>
+            <div class="media-card-caption"><code>S09_Novice_Trial_upper_left_082_poses</code></div>
+          </div>
         </div>
       </div>
-      <div class="columns">
 
+      <div class="columns is-variable is-3">
         <div class="column">
-          <div class="content has-text-centered">
-            <p class="title is-4">Robot Retargeting Tsajectories</p> <img src="static/gif/data1.gif" alt="data1">
+          <div class="media-card">
+            <video autoplay loop muted playsinline>
+              <source src="static/videos/sim4.mp4" type="video/mp4">
+            </video>
+            <div class="media-card-caption"><code>Trial_upper_left_right_043_poses</code></div>
           </div>
         </div>
-
         <div class="column">
-          <div class="content has-text-centered">
-            <p class="title is-4">EE-Elbow Dataset</p> <img src="static/gif/data2.gif" alt="data2">
+          <div class="media-card">
+            <video autoplay loop muted playsinline>
+              <source src="static/videos/sim5.mp4" type="video/mp4">
+            </video>
+            <div class="media-card-caption"><code>S09_Novice_Trial_upper_right_046_poses</code></div>
           </div>
         </div>
-
+        <div class="column">
+          <div class="media-card">
+            <video autoplay loop muted playsinline>
+              <source src="static/videos/sim6.mp4" type="video/mp4">
+            </video>
+            <div class="media-card-caption"><code>S09_Novice_Trial_upper_right_left_044_poses</code></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-
-  <section class="section">
+  <!-- Teleoperation Results -->
+  <section class="section is-tinted" id="teleoperation">
     <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Network operation process</h2>
-          <div class="content has-text-centered">
-            <img src="static/gif/network.gif" alt="network">
+      <div class="has-text-centered">
+        <h2 class="title is-3 section-heading">Physical Robot Teleoperation</h2>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-item">
+          <span class="legend-swatch" style="background: #619e6e;"></span>
+          <span><strong>HL-IK (20/5 LM)</strong> &mdash; Robot's Left Arm [Viewer's Right]</span>
+        </span>
+        <span class="legend-item">
+          <span class="legend-swatch" style="background: #c47442;"></span>
+          <span><strong>Jacobian IK (w/o Elbow Residual)</strong> &mdash; Robot's Right Arm [Viewer's Left]</span>
+        </span>
+      </div>
+
+      <div class="scope-note">
+        <strong>Cross-platform qualitative demonstration:</strong> FiSTA is retrained on the upper limbs of a wheeled
+        mobile manipulator commanded solely by Meta VR hand targets (no body sensing). The left arm runs HL-IK at the
+        <strong>20/5 LM</strong> setting to prioritize arm posture, while the right arm runs Jacobian-based numerical
+        IK without the elbow residual. Because the two arms track different hand targets, the operator's elbow was not
+        measured, and no user study was conducted, this comparison is qualitative.
+      </div>
+
+      <div class="columns is-variable is-4">
+        <div class="column">
+          <div class="media-card is-dark-video">
+            <video autoplay loop muted playsinline controls preload="auto">
+              <source src="static/videos/tele1.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="column">
+          <div class="media-card is-dark-video">
+            <video autoplay loop muted playsinline controls preload="auto">
+              <source src="static/videos/tele2.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <div class="columns is-variable is-4">
+        <div class="column">
+          <div class="media-card is-dark-video">
+            <video autoplay loop muted playsinline controls preload="auto">
+              <source src="static/videos/tele3.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="column">
+          <div class="media-card is-dark-video">
+            <video autoplay loop muted playsinline controls preload="auto">
+              <source src="static/videos/tele4.mp4" type="video/mp4">
+            </video>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-
-  <section class="section">
-    <div class="container is-max-desktop">
-
-      <div class="columns is-centered has-text-centered">
-        <div class="column">
-          <h2 class="title is-3">Simulation Visualization</h2>
-        </div>
-      </div>
-
-      <div class="columns is-centered">
-        <div class="column is-four-fifths has-text-centered">
-          <img src="static/images/Legend_2.png" alt="Legend for simulation visualization"
-            style="max-width: 50%; display: block; margin: 0 auto 1rem auto;">
-        </div>
-      </div>
-
-      <div class="columns">
-        <div class="column">
-          <div class="content has-text-centered">
-            <img src="static/gif/sim1.gif" alt="Description for sim1.gif">
-            <p>Expert_Trial_upper_left_225_poses</p>
-          </div>
-        </div>
-        <div class="column">
-          <div class="content has-text-centered">
-            <img src="static/gif/sim2.gif" alt="Description for sim2.gif">
-            <p>Novice_Trial_upper_left_035_poses</p>
-          </div>
-        </div>
-        <div class="column">
-          <div class="content has-text-centered">
-            <img src="static/gif/sim3.gif" alt="Description for sim3.gif">
-            <p>S09_Novice_Trial_upper_left_082_poses</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="columns">
-        <div class="column">
-          <div class="content has-text-centered">
-            <img src="static/gif/sim4.gif" alt="Description for sim4.gif">
-            <p style="word-break: break-all;">Trial_upper_left_right_043_poses</p>
-          </div>
-        </div>
-        <div class="column">
-          <div class="content has-text-centered">
-            <img src="static/gif/sim5.gif" alt="Description for sim5.gif">
-            <p style="word-break: break-all;">S09_Novice_Trial_upper_right_046_poses</p>
-          </div>
-        </div>
-        <div class="column">
-          <div class="content has-text-centered">
-            <img src="static/gif/sim6.gif" alt="Description for sim6.gif">
-            <p style="word-break: break-all;">S09_Novice_Trial_upper_right_left_044_poses</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-
-      <div class="columns is-centered has-text-centered">
-        <div class="column">
-          <h2 class="title is-3">Teleoperation Results</h2>
-        </div>
-      </div>
-
-      <div class="columns">
-        <div class="column">
-          <p class="has-text-right">
-            <img src="static/images/Legend_3.png" alt="Teleoperation Legend" style="max-width: 15%;">
-          </p>
-        </div>
-      </div>
-      <div class="columns">
-        <div class="column">
-          <div class="content has-text-centered">
-            <img src="static/gif/tele1.gif" alt="Description for tele1.gif">
-            <p class="break-word"></p>
-          </div>
-        </div>
-        <div class="column">
-          <div class="content has-text-centered">
-            <img src="static/gif/tele2.gif" alt="Description for tele2.gif">
-            <p class="break-word"></p>
-          </div>
-        </div>
-      </div>
-
-      <div class="columns">
-        <div class="column">
-          <div class="content has-text-centered">
-            <img src="static/gif/tele3.gif" alt="Description for tele3.gif">
-            <p class="break-word"></p>
-          </div>
-        </div>
-        <div class="column">
-          <div class="content has-text-centered">
-            <img src="static/gif/tele4.gif" alt="Description for tele4.gif">
-            <p class="break-word"></p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
+  <!-- BibTeX -->
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
-      <h2 class="title">BibTeX</h2>
-      <pre><code>@article{hl-ik,
-      title     = {HL-IK: A Lightweight Implementation of Human-Like Inverse Kinematics in Humanoid Arms},
-      author    = {Bingjie Chen, Zihan Wang, Han Zhe, Guoping Pan, Cheng Yi, Houde Liu},
-      journal   = {arXiv preprint arXiv: Arxiv-2509.20263},
-      year      = {2025},
-  }
-</code></pre>
+      <h2 class="title is-3 section-heading">BibTeX</h2>
+      <div class="bibtex-wrap">
+        <button id="copy-bibtex" class="button is-small is-light copy-btn" type="button">
+          <span class="icon is-small"><i class="fas fa-copy"></i></span>
+          <span>Copy</span>
+        </button>
+        <pre><code id="bibtex-code">@article{chen2025hlik,
+  title   = {HL-IK: An Implementation of Human-Like Inverse Kinematics in Humanoid Arms},
+  author  = {Bingjie Chen and Zihan Wang and Zhe Han and Guoping Pan and Yi Cheng and Houde Liu},
+  journal = {arXiv preprint arXiv:2509.20263},
+  year    = {2025}
+}</code></pre>
+      </div>
     </div>
   </section>
+
+  <footer class="footer">
+    <div class="container is-max-desktop has-text-centered">
+      <p>
+        HL-IK Project Page &middot; Built with Bulma.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copy-bibtex');
+      var code = document.getElementById('bibtex-code');
+      if (btn && code && navigator.clipboard) {
+        btn.addEventListener('click', function () {
+          navigator.clipboard.writeText(code.innerText).then(function () {
+            var label = btn.querySelector('span:last-child');
+            if (label) {
+              label.textContent = 'Copied!';
+              setTimeout(function () { label.textContent = 'Copy'; }, 1600);
+            }
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>
